@@ -1,0 +1,17 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 043be196a7f496141811790968b66736, type: 3}
+  m_Name: Default Block
+  m_EditorClassIdentifier: Assembly-CSharp::BlocksInfoScript
+  BlockPrefab: {fileID: 3531174294853345960, guid: 8ca0f04b61beb43469f788a78da76119, type: 3}
+  Soildness: 1
+  Particle: {fileID: 1559903069880674903, guid: c94e6e5f7c341d845b46b67898a4af5f, type: 3}
