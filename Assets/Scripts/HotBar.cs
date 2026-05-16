@@ -1,11 +1,12 @@
 using System.Text.RegularExpressions;
 using UnityEngine;
 using UnityEngine.UI;
+using static Unity.Collections.AllocatorManager;
 
 public class HotBar : MonoBehaviour
 {
     [Range(0,64)]
-    public int Stack;
+    public int Stack = 0;
     public InventorySystem InventorySystem;
     public BlocksInfoScript InfoBlock;
     private void Start()
@@ -23,13 +24,23 @@ public class HotBar : MonoBehaviour
         {
             Stack++;
             InfoBlock = Block;
+            return true;
         }
 
         return false;
     }
+    private void Update()
+    {
+        if (Input.GetKey(KeyCode.Q)) DropItem();
+    }
     void DropItem()
     {
-
+        if (!InfoBlock)
+            return;
+        ItemDrop.Drop(InfoBlock,Camera.main.transform.position, Camera.main.transform.forward * 3);
+        Stack--;
+        if (Stack == 0)
+            InfoBlock = null;
     }
     public void SwapItem(int Index)
     {
@@ -40,6 +51,7 @@ public class HotBar : MonoBehaviour
         if (Index == int.Parse(parsedName))
         {
             GetComponent<Image>().color = Color.red;
+            FindFirstObjectByType<BlockPlace>().HoldingItem(this);
         }
         else
         {

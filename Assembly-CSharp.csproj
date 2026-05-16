@@ -54,6 +54,7 @@
     <Compile Include="Assets\Scripts\HotBar.cs" />
     <Compile Include="Assets\Scripts\Blocks Info\AsBlock.cs" />
     <Compile Include="Assets\Scripts\DroppedItem.cs" />
+    <Compile Include="Assets\Scripts\ItemDrop.cs" />
     <Compile Include="Assets\Scripts\PlayerMove.cs" />
     <Compile Include="Assets\Scripts\Health.cs" />
     <Compile Include="Assets\Scripts\Blocks Info\BlocksInfoScript.cs" />

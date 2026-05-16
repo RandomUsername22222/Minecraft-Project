@@ -10,12 +10,12 @@ public class PlayerMove : MonoBehaviour
     public float DelayJump;
     public float AirMutiple;
     Vector3 MovementDirect;
-    BoxCollider Collider;
+    CapsuleCollider Collider;
     bool CanJump = true;
     bool IsGrounded = false;
     void Start()
     {
-        Collider = GetComponent<BoxCollider>();
+        Collider = GetComponent<CapsuleCollider>();
         Rig = GetComponent<Rigidbody>();
     }
     private void Update()
@@ -39,7 +39,7 @@ public class PlayerMove : MonoBehaviour
     }
     void Dampping()
     {
-        if (MovementDirect.magnitude > 0 || (Vector3.up * Rig.linearVelocity.y).magnitude > 0.01f)
+        if (MovementDirect.magnitude > 0 || Input.GetButton("Jump") || !IsGrounded)
         {
             Rig.linearDamping = 0;
         }
@@ -59,7 +59,7 @@ public class PlayerMove : MonoBehaviour
     void Jump()
     {
 
-        IsGrounded = Physics.Raycast(transform.position, Vector3.down, (Collider.size.y / 2) + 0.1f);
+        IsGrounded = Physics.SphereCast(transform.position,0.3f, Vector3.down,out RaycastHit Hit, (Collider.height / 2) + 0.1f - 0.3f);
         if (Input.GetButton("Jump") && IsGrounded && CanJump)
         {
             CanJump = false;

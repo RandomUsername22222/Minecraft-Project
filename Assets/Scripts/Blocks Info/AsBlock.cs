@@ -6,10 +6,9 @@ public class AsBlock : MonoBehaviour
     public bool IsDropped = false;
     private void Update()
     {
-        if (IsDropped && Vector3.Distance(FindFirstObjectByType<PlayerMove>().transform.position,transform.position) < 1.5f)
+        if (IsDropped && Vector3.Distance(FindFirstObjectByType<PlayerMove>().transform.position,transform.position) < 1f)
         {
-            FindFirstObjectByType<InventorySystem>().ObtainItem(InfoBlock);
-            Destroy(gameObject);
+            FindFirstObjectByType<InventorySystem>().ObtainItem(InfoBlock,gameObject);
         }
     }
 }

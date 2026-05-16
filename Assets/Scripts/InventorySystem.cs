@@ -1,11 +1,12 @@
 using System;
 using System.Threading.Tasks;
 using UnityEngine;
+using static Unity.Collections.AllocatorManager;
 
 public class InventorySystem : MonoBehaviour
 {
-    public GameObject[] UnderHotBars;
-    public GameObject[] BackpackBars;
+    public Transform UnderHotBars;
+    public Transform BackpackBars;
     public Action<int> SwapItem;
     private async void Start()
     {
@@ -34,23 +35,17 @@ public class InventorySystem : MonoBehaviour
             SwapItem.Invoke(8);
         else if (Input.GetKeyDown(KeyCode.Alpha0))
             SwapItem.Invoke(9);
+
     }
-    public void ObtainItem(BlocksInfoScript Info)
+    public void ObtainItem(BlocksInfoScript Info,GameObject Self)
     {
-        foreach (var item in UnderHotBars)
+        for (int i = 0; i < UnderHotBars.childCount; i++)
         {
-            if (!item.GetComponent<HotBar>().InfoBlock)
+            if (UnderHotBars.GetChild(i).GetComponent<HotBar>().ObtainBlock(Info))
             {
-                item.GetComponent<HotBar>().InfoBlock = Info;
+                Destroy(Self);
                 break;
             }
-
-            else if (item.GetComponent<HotBar>().InfoBlock)
-                if (item.GetComponent<HotBar>().Stack > 64)
-                {
-                    item.GetComponent<HotBar>().Stack++;
-                    break;
-                }
         }
     }
 }

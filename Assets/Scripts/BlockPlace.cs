@@ -4,7 +4,13 @@ public class BlockPlace : MonoBehaviour
 {
     public float HitRange;
     public GameObject BlockPrefab;
-    float BreakingCoolDown = 0;
+    float Breakingtimer = 0;
+    float PlacingBlocktimer = 0;
+    public HotBar HoldingHotBar;
+    public void HoldingItem(HotBar HotBar)
+    {
+        HoldingHotBar = HotBar; 
+    }
 
     void Update()
     {
@@ -18,22 +24,34 @@ public class BlockPlace : MonoBehaviour
         }
         else
         {
-            BreakingCoolDown = 0;
+            Breakingtimer = 0;
         }
         if (Input.GetKey(KeyCode.Mouse1))
         {
+            PlacingBlocktimer += Time.deltaTime;
             Physics.Raycast(Camera.main.transform.position, Camera.main.transform.forward, out RaycastHit Hit, HitRange);
             if (Hit.point != Vector3.zero)
             {
                 Interaction(Hit);
             }
         }
+        else
+        {
+            PlacingBlocktimer = Mathf.Infinity;
+        }
     }
     void Interaction(RaycastHit Hit)
     {
         if (Hit.transform.TryGetComponent<AsBlock>(out AsBlock AsBlock))
         {
-            //Instantiate(HotBarUI.Block).transform.position = Hit.normal + Hit.transform.position;
+            if (HoldingHotBar.InfoBlock && PlacingBlocktimer > 0.25f)
+            {
+                PlacingBlocktimer = 0;
+                Instantiate(HoldingHotBar.InfoBlock.BlockPrefab).transform.position = Hit.normal + Hit.transform.position;
+                HoldingHotBar.Stack -= 1;
+                if (HoldingHotBar.Stack <= 0)
+                    HoldingHotBar.InfoBlock = null;
+            }
         }
     }
     AsBlock FocusingBreakingBlock;
@@ -44,18 +62,14 @@ public class BlockPlace : MonoBehaviour
             if (FocusingBreakingBlock != AsBlock)
             {
                 FocusingBreakingBlock = AsBlock;
-                BreakingCoolDown = 0;
+                Breakingtimer = 0;
             }
-            BreakingCoolDown += Time.deltaTime;
-            if (BreakingCoolDown < AsBlock.InfoBlock.Soildness) return;
+            Breakingtimer += Time.deltaTime;
+            if (Breakingtimer < AsBlock.InfoBlock.BreakingTimer) return;
             if (AsBlock.IsDropped == false)
             {
-                GameObject DroppedItem = Instantiate(AsBlock.InfoBlock.BlockPrefab);
-                DroppedItem.transform.position = Hit.transform.position;
-                DroppedItem.transform.localScale /= 5f;
-                ParticleSystemManger.ParticlePlay(AsBlock.InfoBlock.Particle, Hit.transform.position,0.1f);
-                DroppedItem.GetComponent<AsBlock>().IsDropped = true;
-                DroppedItem.AddComponent<Rigidbody>().AddForce(Vector3.up * 2 + Vector3.right * Random.Range(-1f,1f) + Vector3.forward * Random.Range(-1f, 1f), ForceMode.Impulse);
+                Breakingtimer = 0;
+                ItemDrop.Drop(AsBlock.InfoBlock,Hit.transform.position, Vector3.up * 2 + Vector3.right * Random.Range(-1f, 1f) + Vector3.forward * Random.Range(-1f, 1f));
                 Destroy(Hit.transform.gameObject);
             }
         }
