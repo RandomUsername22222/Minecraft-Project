@@ -13,4 +13,4 @@ MonoBehaviour:
   m_Name: Wooden log Block
   m_EditorClassIdentifier: Assembly-CSharp::BlocksInfoScript
   BlockPrefab: {fileID: 3531174294853345960, guid: d74dfa4b8e0e4624683af56d974c1bd8, type: 3}
-  Soildness: 1
+  BreakingTimer: 1

@@ -13,4 +13,4 @@ MonoBehaviour:
   m_Name: Root
   m_EditorClassIdentifier: Assembly-CSharp::BlocksInfoScript
   BlockPrefab: {fileID: 3531174294853345960, guid: b23389eb99a37814e8498b9da016387e, type: 3}
-  Soildness: 1
+  BreakingTimer: 1

@@ -49,8 +49,12 @@ public class BlockPlace : MonoBehaviour
                 PlacingBlocktimer = 0;
                 Instantiate(HoldingHotBar.InfoBlock.BlockPrefab).transform.position = Hit.normal + Hit.transform.position;
                 HoldingHotBar.Stack -= 1;
+                HoldingHotBar.GetComponent<HotBar>().DisplayItem();
                 if (HoldingHotBar.Stack <= 0)
+                {
+                    HoldingHotBar.GetComponent<HotBar>().DisplayItem();
                     HoldingHotBar.InfoBlock = null;
+                }
             }
         }
     }
@@ -69,6 +73,7 @@ public class BlockPlace : MonoBehaviour
             if (AsBlock.IsDropped == false)
             {
                 Breakingtimer = 0;
+                ParticleSystemManger.ParticlePlay(AsBlock.InfoBlock.BlockPrefab.GetComponent<Renderer>().sharedMaterial, Resources.Load<GameObject>("DestoryBlockParticle"), Hit.transform.position, 0.1f);
                 ItemDrop.Drop(AsBlock.InfoBlock,Hit.transform.position, Vector3.up * 2 + Vector3.right * Random.Range(-1f, 1f) + Vector3.forward * Random.Range(-1f, 1f));
                 Destroy(Hit.transform.gameObject);
             }

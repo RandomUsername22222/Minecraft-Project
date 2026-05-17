@@ -5,6 +5,7 @@ public class PlayerMove : MonoBehaviour
 {
     Rigidbody Rig;
     public float Speed;
+    public float Sprint;
     public float Drag;
     public float JumpPower;
     public float DelayJump;
@@ -32,10 +33,27 @@ public class PlayerMove : MonoBehaviour
 
         Vector3 MoveDirect = Quaternion.Euler(0,Camera.main.transform.eulerAngles.y,0) * Vector3.forward * Vertical + Quaternion.Euler(0, Camera.main.transform.eulerAngles.y, 0) * Vector3.right * Horizontal;
         MovementDirect = MoveDirect;
+        float SetSpeed = 0;
+        SetSpeed = Speed;
+        SetSpeed = OnSprint();
+        if (Vertical < 0)
+        {
+            SetSpeed /= 2;
+        }
         if (IsGrounded)
-            Rig.AddForce(MoveDirect.normalized * Speed * Time.deltaTime * 1000);
+            Rig.AddForce(MoveDirect.normalized * SetSpeed * Time.deltaTime * 1500);
         else
-            Rig.AddForce(MoveDirect.normalized * Speed * AirMutiple * Time.deltaTime * 1000);
+            Rig.AddForce(MoveDirect.normalized * SetSpeed * AirMutiple * Time.deltaTime * 1300);
+    }
+    float OnSprint()
+    {
+        if (Input.GetKey(KeyCode.LeftShift))
+        {
+            Camera.main.fieldOfView = 80;
+            return Sprint;
+        }
+        Camera.main.fieldOfView = 70;
+        return 1;
     }
     void Dampping()
     {

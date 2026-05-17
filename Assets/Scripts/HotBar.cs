@@ -1,4 +1,5 @@
 using System.Text.RegularExpressions;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using static Unity.Collections.AllocatorManager;
@@ -18,12 +19,16 @@ public class HotBar : MonoBehaviour
         if (Stack < 64 && InfoBlock == Block)
         {
             Stack++;
+            FindFirstObjectByType<BlockHoldingDisplay>().SetBlock(InfoBlock);
+            DisplayItem();
             return true;
         }
         else if (Stack < 64 && !InfoBlock)
         {
             Stack++;
             InfoBlock = Block;
+            FindFirstObjectByType<BlockHoldingDisplay>().SetBlock(InfoBlock);
+            DisplayItem();
             return true;
         }
 
@@ -32,16 +37,41 @@ public class HotBar : MonoBehaviour
     private void Update()
     {
         if (Input.GetKey(KeyCode.Q)) DropItem();
+        else DropCoolDown = 0;
     }
+    public void DisplayItem()
+    {
+        transform.Find("Text").GetComponent<TextMeshProUGUI>().text = Stack.ToString();
+        if (Stack == 0)
+        {
+            transform.GetComponent<Image>().color = Color.white;
+        }
+        else if (Stack > 0)
+        {
+            transform.GetComponent<Image>().color = InfoBlock.BlockPrefab.GetComponent<Renderer>().sharedMaterial.color;
+        }
+    }
+    float DropCoolDown = 0;
     void DropItem()
     {
-        if (!InfoBlock)
-            return;
+        DropCoolDown += Time.deltaTime;
+        if (DropCoolDown < 0.1f) return;
+        if (!InfoBlock) return;
+        if (!IsHoldingBar) return;
+        DropCoolDown = 0;
+        FindFirstObjectByType<BlockHoldingDisplay>().SetBlock(InfoBlock);
         ItemDrop.Drop(InfoBlock,Camera.main.transform.position, Camera.main.transform.forward * 3);
         Stack--;
+        DisplayItem();
         if (Stack == 0)
+        {
+            DisplayItem();
+            FindFirstObjectByType<BlockHoldingDisplay>().SetBlock(null);
             InfoBlock = null;
+        }
+
     }
+    bool IsHoldingBar = false;
     public void SwapItem(int Index)
     {
         string itemName = transform.name;
@@ -50,12 +80,12 @@ public class HotBar : MonoBehaviour
          
         if (Index == int.Parse(parsedName))
         {
-            GetComponent<Image>().color = Color.red;
+            FindFirstObjectByType<BlockHoldingDisplay>().SetBlock(InfoBlock);
             FindFirstObjectByType<BlockPlace>().HoldingItem(this);
         }
         else
         {
-            GetComponent<Image>().color = Color.white;
+            IsHoldingBar = false;
         }
     }
 }

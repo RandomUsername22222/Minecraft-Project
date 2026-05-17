@@ -1,5 +1,6 @@
 using System;
 using System.Threading.Tasks;
+using UnityEditor.Rendering;
 using UnityEngine;
 using static Unity.Collections.AllocatorManager;
 
@@ -7,6 +8,7 @@ public class InventorySystem : MonoBehaviour
 {
     public Transform UnderHotBars;
     public Transform BackpackBars;
+    public GameObject Backpack;
     public Action<int> SwapItem;
     private async void Start()
     {
@@ -35,7 +37,18 @@ public class InventorySystem : MonoBehaviour
             SwapItem.Invoke(8);
         else if (Input.GetKeyDown(KeyCode.Alpha0))
             SwapItem.Invoke(9);
-
+        if (Input.GetKeyDown(KeyCode.E)) OnInventory();
+    }
+    void OnInventory()
+    {
+        if (Backpack.activeSelf)
+        {
+            Backpack.SetActive(false);
+        }
+        else
+        {
+            Backpack.SetActive(true);
+        }
     }
     public void ObtainItem(BlocksInfoScript Info,GameObject Self)
     {
@@ -44,7 +57,16 @@ public class InventorySystem : MonoBehaviour
             if (UnderHotBars.GetChild(i).GetComponent<HotBar>().ObtainBlock(Info))
             {
                 Destroy(Self);
-                break;
+                return;
+            }
+        }
+        for (int i = 0; i < BackpackBars.childCount; i++)
+        {
+            if (BackpackBars.GetChild(i).GetComponent<HotBar>().ObtainBlock(Info))
+            {
+                Destroy(Self);
+                return;
+
             }
         }
     }

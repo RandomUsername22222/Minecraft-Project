@@ -13,5 +13,4 @@ MonoBehaviour:
   m_Name: Default Block
   m_EditorClassIdentifier: Assembly-CSharp::BlocksInfoScript
   BlockPrefab: {fileID: 3531174294853345960, guid: 8ca0f04b61beb43469f788a78da76119, type: 3}
-  Soildness: 1
-  Particle: {fileID: 1559903069880674903, guid: c94e6e5f7c341d845b46b67898a4af5f, type: 3}
+  BreakingTimer: 1
