@@ -15792,6 +15792,8 @@ GameObject:
   - component: {fileID: 330585547}
   - component: {fileID: 330585548}
   - component: {fileID: 330585549}
+  - component: {fileID: 330585550}
+  - component: {fileID: 330585551}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -15945,6 +15947,30 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BlockHoldingDisplay
   Info: {fileID: 0}
+--- !u!114 &330585550
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 330585543}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 331262ba490e85a4ba7f12d047cb77a9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MiningBlock
+--- !u!114 &330585551
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 330585543}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0a3ffb614b79a1f40b8b35124e5f2512, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlaceBlock
 --- !u!4 &330775602 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1864689645693408501, guid: c52f436fc644e4748a398fd84bc21745, type: 3}
@@ -90279,6 +90305,57 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1864689645693408501, guid: c52f436fc644e4748a398fd84bc21745, type: 3}
   m_PrefabInstance: {fileID: 725012833}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1990176336
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1990176338}
+  - component: {fileID: 1990176337}
+  m_Layer: 0
+  m_Name: GridGeneratePath
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1990176337
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1990176336}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a1400923e7e904346a1e11513c4d3203, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GridGeneratePath
+  Scale:
+    x: 10
+    y: 10
+    z: 10
+  HitLayer:
+    serializedVersion: 2
+    m_Bits: 1
+--- !u!4 &1990176338
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1990176336}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -7, y: 2, z: 5}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!4 &1992009694 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1864689645693408501, guid: c52f436fc644e4748a398fd84bc21745, type: 3}
@@ -97542,3 +97619,4 @@ SceneRoots:
   - {fileID: 67280169}
   - {fileID: 417375032}
   - {fileID: 1929076102}
+  - {fileID: 1990176338}

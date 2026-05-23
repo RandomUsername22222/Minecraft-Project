@@ -51,10 +51,11 @@
   <ItemGroup>
     <Compile Include="Assets\Scripts\CameraRotate.cs" />
     <Compile Include="Assets\Scripts\Mobs\GridGeneratePath.cs" />
-    <Compile Include="Assets\Scripts\BlockPlace.cs" />
     <Compile Include="Assets\Scripts\HotBar.cs" />
     <Compile Include="Assets\Scripts\Mobs\AIMob.cs" />
     <Compile Include="Assets\Scripts\Blocks Info\AsBlock.cs" />
+    <Compile Include="Assets\Scripts\MiningBlock.cs" />
+    <Compile Include="Assets\Scripts\HandManager.cs" />
     <Compile Include="Assets\Scripts\Mobs\MobInfo.cs" />
     <Compile Include="Assets\Scripts\ItemDrop.cs" />
     <Compile Include="Assets\Scripts\BlockHoldingDisplay.cs" />
@@ -63,6 +64,7 @@
     <Compile Include="Assets\Scripts\Blocks Info\BlocksInfoScript.cs" />
     <Compile Include="Assets\Scripts\InventorySystem.cs" />
     <Compile Include="Assets\Scripts\ParticleSystemManger.cs" />
+    <Compile Include="Assets\Scripts\PlaceBlock.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Assets\TextMesh Pro\Shaders\TMPro.cginc" />

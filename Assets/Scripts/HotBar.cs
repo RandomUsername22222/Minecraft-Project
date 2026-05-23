@@ -84,7 +84,7 @@ public class HotBar : MonoBehaviour
         if (Index == int.Parse(parsedName))
         {
             FindFirstObjectByType<BlockHoldingDisplay>().SetBlock(InfoBlock);
-            FindFirstObjectByType<BlockPlace>().HoldingItem(this);
+            FindFirstObjectByType<HandManager>().HoldingItem(this);
             IsHoldingBar = true;
         }
         else
