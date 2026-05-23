@@ -12,5 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 043be196a7f496141811790968b66736, type: 3}
   m_Name: Wooden log Block
   m_EditorClassIdentifier: Assembly-CSharp::BlocksInfoScript
-  BlockPrefab: {fileID: 3531174294853345960, guid: d74dfa4b8e0e4624683af56d974c1bd8, type: 3}
+  BlockPrefab: {fileID: 8563889873717585059, guid: 8cb1fa7fb4beba84fa9e79df155a4ea1, type: 3}
   BreakingTimer: 1
+  ImageItem: {fileID: 21300000, guid: be8f42714ae36e0429a559e296d04e4b, type: 3}
+  ParticleTexture: {fileID: 2100000, guid: 100e41bdda923b7498a44e49a2edbc2c, type: 2}

@@ -1,3 +1,4 @@
+using DG.Tweening;
 using System;
 using UnityEngine;
 [RequireComponent(typeof(Rigidbody))]
@@ -41,18 +42,18 @@ public class PlayerMove : MonoBehaviour
             SetSpeed /= 2;
         }
         if (IsGrounded)
-            Rig.AddForce(MoveDirect.normalized * SetSpeed * Time.deltaTime * 1500);
+            Rig.AddForce(MoveDirect.normalized * SetSpeed * Time.deltaTime * 1500, ForceMode.Acceleration);
         else
-            Rig.AddForce(MoveDirect.normalized * SetSpeed * AirMutiple * Time.deltaTime * 1300);
+            Rig.AddForce(MoveDirect.normalized * SetSpeed * AirMutiple * Time.deltaTime * 1000,ForceMode.Acceleration);
     }
     float OnSprint()
     {
         if (Input.GetKey(KeyCode.LeftShift))
         {
-            Camera.main.fieldOfView = 80;
+            Camera.main.DOFieldOfView(80, 0.5f);
             return Sprint;
         }
-        Camera.main.fieldOfView = 70;
+        Camera.main.DOFieldOfView(70,0.5f);
         return 1;
     }
     void Dampping()
@@ -68,16 +69,21 @@ public class PlayerMove : MonoBehaviour
     }
     void SpeedLimit()
     {
-        if (new Vector3(Rig.linearVelocity.x,1, Rig.linearVelocity.z).magnitude > Speed)
+        if (!Input.GetKey(KeyCode.LeftShift) && new Vector3(Rig.linearVelocity.x,0, Rig.linearVelocity.z).magnitude > Speed)
         {
             Vector3 ResetSpeed = new Vector3(Rig.linearVelocity.x, 0, Rig.linearVelocity.z).normalized * Speed;
             Rig.linearVelocity = new Vector3(ResetSpeed.x,Rig.linearVelocity.y,ResetSpeed.z);
+        }
+        else if (Input.GetKey(KeyCode.LeftShift) && new Vector3(Rig.linearVelocity.x, 0, Rig.linearVelocity.z).magnitude > Sprint)
+        {
+            Vector3 ResetSpeed = new Vector3(Rig.linearVelocity.x, 0, Rig.linearVelocity.z).normalized * Sprint;
+            Rig.linearVelocity = new Vector3(ResetSpeed.x, Rig.linearVelocity.y, ResetSpeed.z);
         }
     }
     void Jump()
     {
 
-        IsGrounded = Physics.SphereCast(transform.position,0.3f, Vector3.down,out RaycastHit Hit, (Collider.height / 2) + 0.1f - 0.3f);
+        IsGrounded = Physics.SphereCast(transform.position,0.3f, Vector3.down,out RaycastHit Hit, (Collider.height / 2) + 0.1f - 0.3f,LayerMask.GetMask("Default"));
         if (Input.GetButton("Jump") && IsGrounded && CanJump)
         {
             CanJump = false;

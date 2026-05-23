@@ -11,15 +11,23 @@ public class BlockHoldingDisplay : MonoBehaviour
         if (!BlockInfo)
         {
             if (ClonedBlock)
+            {
+                ClonedBlock.transform.DOKill();
                 Destroy(ClonedBlock);
+            }
             return;
         }
         if (ClonedBlock)
+        {
+            ClonedBlock.transform.DOKill();
             Destroy(ClonedBlock);
+        }
         Info = BlockInfo;
         ClonedBlock = Instantiate(Info.BlockPrefab);
+        Destroy(ClonedBlock.GetComponent<AsBlock>());
         ClonedBlock.transform.position = Camera.main.transform.position;
         ClonedBlock.GetComponent<Collider>().excludeLayers = 64;
+        ClonedBlock.layer = LayerMask.NameToLayer("Ignore Raycast");
         ClonedBlock.transform.localScale /= 2;
     }
     private void Update()

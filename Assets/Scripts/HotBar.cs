@@ -1,5 +1,6 @@
 using System.Text.RegularExpressions;
 using TMPro;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
 using static Unity.Collections.AllocatorManager;
@@ -19,7 +20,8 @@ public class HotBar : MonoBehaviour
         if (Stack < 64 && InfoBlock == Block)
         {
             Stack++;
-            FindFirstObjectByType<BlockHoldingDisplay>().SetBlock(InfoBlock);
+            if (IsHoldingBar)
+                FindFirstObjectByType<BlockHoldingDisplay>().SetBlock(InfoBlock);
             DisplayItem();
             return true;
         }
@@ -27,7 +29,8 @@ public class HotBar : MonoBehaviour
         {
             Stack++;
             InfoBlock = Block;
-            FindFirstObjectByType<BlockHoldingDisplay>().SetBlock(InfoBlock);
+            if (IsHoldingBar)
+                FindFirstObjectByType<BlockHoldingDisplay>().SetBlock(InfoBlock);
             DisplayItem();
             return true;
         }
@@ -37,18 +40,18 @@ public class HotBar : MonoBehaviour
     private void Update()
     {
         if (Input.GetKey(KeyCode.Q)) DropItem();
-        else DropCoolDown = 0;
+        else DropCoolDown = 1;
     }
     public void DisplayItem()
     {
         transform.Find("Text").GetComponent<TextMeshProUGUI>().text = Stack.ToString();
         if (Stack == 0)
         {
-            transform.GetComponent<Image>().color = Color.white;
+            transform.GetComponent<Image>().sprite = null;
         }
         else if (Stack > 0)
         {
-            transform.GetComponent<Image>().color = InfoBlock.BlockPrefab.GetComponent<Renderer>().sharedMaterial.color;
+            transform.GetComponent<Image>().sprite = InfoBlock.ImageItem;
         }
     }
     float DropCoolDown = 0;
@@ -82,6 +85,7 @@ public class HotBar : MonoBehaviour
         {
             FindFirstObjectByType<BlockHoldingDisplay>().SetBlock(InfoBlock);
             FindFirstObjectByType<BlockPlace>().HoldingItem(this);
+            IsHoldingBar = true;
         }
         else
         {

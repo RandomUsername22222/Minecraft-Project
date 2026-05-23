@@ -46,12 +46,22 @@ public class BlockPlace : MonoBehaviour
         {
             if (HoldingHotBar.InfoBlock && PlacingBlocktimer > 0.25f)
             {
+                bool CanPlaceBlock = true;
+                RaycastHit[] Hits = Physics.BoxCastAll(Hit.normal + Hit.transform.position, (Vector3.one / 2f) - new Vector3(0.01f, 0.01f,0.01f), Vector3.down,Quaternion.identity,0f);
+                for (int i = 0; i < Hits.Length; i++)
+                {
+                    CanPlaceBlock = false;
+                }
+                if (!CanPlaceBlock) return;
+
                 PlacingBlocktimer = 0;
-                Instantiate(HoldingHotBar.InfoBlock.BlockPrefab).transform.position = Hit.normal + Hit.transform.position;
+                GameObject Block = Instantiate(HoldingHotBar.InfoBlock.BlockPrefab);
+                Block.transform.position = Hit.normal + Hit.transform.position;
                 HoldingHotBar.Stack -= 1;
                 HoldingHotBar.GetComponent<HotBar>().DisplayItem();
                 if (HoldingHotBar.Stack <= 0)
                 {
+                    FindFirstObjectByType<BlockHoldingDisplay>().SetBlock(null);
                     HoldingHotBar.GetComponent<HotBar>().DisplayItem();
                     HoldingHotBar.InfoBlock = null;
                 }
@@ -73,7 +83,7 @@ public class BlockPlace : MonoBehaviour
             if (AsBlock.IsDropped == false)
             {
                 Breakingtimer = 0;
-                ParticleSystemManger.ParticlePlay(AsBlock.InfoBlock.BlockPrefab.GetComponent<Renderer>().sharedMaterial, Resources.Load<GameObject>("DestoryBlockParticle"), Hit.transform.position, 0.1f);
+                ParticleSystemManger.ParticlePlay(AsBlock.InfoBlock.ParticleTexture, Resources.Load<GameObject>("DestoryBlockParticle"), Hit.transform.position, 0.1f);
                 ItemDrop.Drop(AsBlock.InfoBlock,Hit.transform.position, Vector3.up * 2 + Vector3.right * Random.Range(-1f, 1f) + Vector3.forward * Random.Range(-1f, 1f));
                 Destroy(Hit.transform.gameObject);
             }
