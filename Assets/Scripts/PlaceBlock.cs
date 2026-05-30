@@ -25,8 +25,7 @@ public class PlaceBlock : MonoBehaviour
                 if (!CanPlaceBlock) return;
 
                 PlacingBlocktimer = 0;
-                GameObject Block = Instantiate(HoldingHotBar.InfoBlock.BlockPrefab);
-                Block.transform.position = Hit.normal + Hit.transform.position;
+                OnBlockPlace.BlockPlace(HoldingHotBar.InfoBlock, Hit.normal + Hit.transform.position);
                 HoldingHotBar.Stack -= 1;
                 HoldingHotBar.GetComponent<HotBar>().DisplayItem();
                 if (HoldingHotBar.Stack <= 0)

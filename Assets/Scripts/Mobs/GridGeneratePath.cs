@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Threading.Tasks;
 using UnityEngine;
 
 public class GridGeneratePath : MonoBehaviour
@@ -37,12 +38,7 @@ public class GridGeneratePath : MonoBehaviour
     {
         for (int i = 0; i < Paths.Count; i++)
         {
-            if (!IsObstacle(Paths[i]))
-            {
-                Gizmos.color = Color.red;
-                Gizmos.DrawWireCube(Paths[i], Vector3.one);
-            }
-            else
+            if (IsObstacle(Paths[i]))
             {
                 Gizmos.color = Color.blue;
                 Gizmos.DrawCube(Paths[i], Vector3.one);
@@ -50,7 +46,7 @@ public class GridGeneratePath : MonoBehaviour
         }
     }
 
-    public Vector3[] GeneratePath(Vector3 SelfPos,Vector3 Target)
+    public List<Vector3> GeneratePath(Vector3 SelfPos, Vector3 Target)
     {
         SelfPos.x = (int)SelfPos.x;
         SelfPos.y = (int)SelfPos.y;
@@ -59,21 +55,56 @@ public class GridGeneratePath : MonoBehaviour
         Target.x = (int)Target.x;
         Target.y = (int)Target.y;
         Target.z = (int)Target.z;
+        Vector3 Cost = SelfPos;
+        List<Vector3> Paths = new List<Vector3>((int)Vector3.Distance(Target, SelfPos));
+        for (int i = 0; i < (int)Vector3.Distance(Target, SelfPos); i++)
+        {
+            Cost = Calculate(Cost, Target);
+            Paths.Add(Cost);
+        }
+        return Paths;
+    }
+    Vector3 Calculate(Vector3 SelfPos, Vector3 Target)
+    {
+        Vector3 Cost = Vector3.one * Mathf.Infinity;
+        List<HighPrice> HighCost = new List<HighPrice>();
 
-        //float Rated = Mathf.Infinity;
-
-
-
-        return new Vector3[0];
+        for (int i = 0; i < Paths.Count; i++)
+        {
+            if (Obstacles.Contains(Paths[i]))
+            {
+                if (Vector3.Distance(Paths[i], SelfPos) <= 1.9f)
+                {
+                    float Height = SelfPos.y - Paths[i].y;
+                    if (Height <= 0) 
+                    {
+                        HighPrice NewHighCost = new HighPrice();
+                        NewHighCost.Location = Paths[i];
+                        NewHighCost.Cost *= 2;
+                        HighCost.Add(NewHighCost);
+                    }
+                    if (Vector3.Distance(Target, Paths[i]) < Vector3.Distance(Target, Cost) && Height > 0)
+                    {
+                        Cost = Paths[i];
+                    }
+                }
+            }
+        }
+        return Cost;
     }
 
     bool IsObstacle(Vector3 Pos)
     {
-        RaycastHit[] Hits = Physics.BoxCastAll(Pos, (Vector3.one / 2f) - new Vector3(0.01f, 0.01f, 0.01f), Vector3.down, Quaternion.identity, 0f,HitLayer);
+        RaycastHit[] Hits = Physics.BoxCastAll(Pos, (Vector3.one / 2f) - new Vector3(0.01f, 0.01f, 0.01f), Vector3.down, Quaternion.identity, 0f, HitLayer);
         if (Hits.Length > 0)
             return true;
         return false;
     }
+}
+public class HighPrice
+{
+    public Vector3 Location;
+    public float Cost;
 }
 [Serializable]
 public class GridSize

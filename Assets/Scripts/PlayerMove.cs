@@ -11,12 +11,15 @@ public class PlayerMove : MonoBehaviour
     public float JumpPower;
     public float DelayJump;
     public float AirMutiple;
+
     Vector3 MovementDirect;
     CapsuleCollider Collider;
     bool CanJump = true;
     bool IsGrounded = false;
+    
     void Start()
     {
+        Cursor.lockState = CursorLockMode.Locked;
         Collider = GetComponent<CapsuleCollider>();
         Rig = GetComponent<Rigidbody>();
     }
@@ -90,6 +93,12 @@ public class PlayerMove : MonoBehaviour
             Rig.linearVelocity = new Vector3(Rig.linearVelocity.x, 0, Rig.linearVelocity.z);
             Rig.AddForce(Vector3.up * JumpPower,ForceMode.Impulse);
             Invoke("JumppingDelay",DelayJump);
+            if (MovementDirect.magnitude == 0)
+            {
+                Vector3 Friction = new Vector3(Rig.linearVelocity.x, 0, Rig.linearVelocity.z) / 4;
+                Rig.linearVelocity = new Vector3(Friction.x, Rig.linearVelocity.y, Friction.z);
+                if (new Vector3(Rig.linearVelocity.x, 0, Rig.linearVelocity.z).magnitude < 0.01f) Rig.linearVelocity = new Vector3(0, Rig.linearVelocity.y, 0);
+            }    
         }
     }
     void JumppingDelay()

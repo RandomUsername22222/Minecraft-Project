@@ -1,8 +1,11 @@
 using System.Collections.Generic;
+using System.Threading.Tasks;
 using UnityEngine;
+using UnityEngine.Rendering;
 [RequireComponent(typeof(Rigidbody))]
 public class AIMob : MonoBehaviour
 {
+    public GridGeneratePath Grid;
     public MobInfo Info;
 
     CapsuleCollider Collider;
@@ -12,16 +15,26 @@ public class AIMob : MonoBehaviour
     Vector3 DesireDirection;
     Vector3[] DesirePaths;
 
-    private void Start()
+    private async void Start()
     {
         Collider = GetComponent<CapsuleCollider>();
         Rig = GetComponent<Rigidbody>();
+        await Awaitable.WaitForSecondsAsync(1);
+        DesirePaths = Grid.GeneratePath(transform.position,FindAnyObjectByType<PlayerMove>().transform.position).ToArray();
+        FollowPath();
+        while (true)
+        {
+            await Awaitable.WaitForSecondsAsync(1);
+            DesirePaths = Grid.GeneratePath(transform.position, FindAnyObjectByType<PlayerMove>().transform.position).ToArray();
+            FollowPath();
+        }
     }
     private void Update()
     {
 
         SpeedLiited();
         Dammping();
+        Walk();
     }
     void Walk()
     {
@@ -47,6 +60,25 @@ public class AIMob : MonoBehaviour
         else
         {
             Rig.linearDamping = Info.Drag;
+        }
+    }
+    Vector3[] MindPaths;
+    async void FollowPath()
+    {
+        if (MindPaths == DesirePaths) return;
+        MindPaths = DesirePaths;
+        Vector3[] MindPaths2 = DesirePaths;
+        for (int i = 0; i < DesirePaths.Length; i++)
+        {
+            Vector3 Point = DesirePaths[i];
+            Point.y = 0;
+            while (Vector3.Distance(new Vector3(transform.position.x,0,transform.position.z),Point) > 1f)
+            {
+                if (MindPaths2 != DesirePaths) break; 
+                DesireDirection = (Point - new Vector3(transform.position.x, 0, transform.position.z)).normalized;
+                await Awaitable.WaitForSecondsAsync(0.1f);
+            }
+            DesireDirection = Vector3.zero;
         }
     }
 }
