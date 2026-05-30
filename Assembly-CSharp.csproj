@@ -63,6 +63,8 @@
     <Compile Include="Assets\Scripts\Health.cs" />
     <Compile Include="Assets\Scripts\Blocks Info\BlocksInfoScript.cs" />
     <Compile Include="Assets\Scripts\InventorySystem.cs" />
+    <Compile Include="Assets\Scripts\Mobs\Grid_Algorithm.cs" />
+    <Compile Include="Assets\Scripts\Mobs\Nav_Algorithm.cs" />
     <Compile Include="Assets\Scripts\ParticleSystemManger.cs" />
     <Compile Include="Assets\Scripts\PlaceBlock.cs" />
     <Compile Include="Assets\Scripts\OnblockPlace.cs" />
