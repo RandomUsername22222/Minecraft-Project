@@ -49,22 +49,22 @@
     <Analyzer Include="C:\Program Files\Unity\Hub\Editor\6000.3.9f1\Editor\Data\Tools\BuildPipeline\Unity.SourceGenerators\Unity.UIToolkit.SourceGenerator.dll" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Assets\Scripts\Mobs\GridGeneratePath.cs" />
+    <Compile Include="Assets\Scripts\Mobs\Algorithm\PathFinder.cs" />
+    <Compile Include="Assets\Scripts\Mobs\Algorithm\Monter.cs" />
     <Compile Include="Assets\Scripts\HotBar.cs" />
     <Compile Include="Assets\Scripts\InterfaceState.cs" />
-    <Compile Include="Assets\Scripts\Mobs\AIMob.cs" />
     <Compile Include="Assets\Scripts\Blocks Info\AsBlock.cs" />
     <Compile Include="Assets\Scripts\MiningBlock.cs" />
     <Compile Include="Assets\Scripts\HandManager.cs" />
     <Compile Include="Assets\Scripts\Mobs\MobInfo.cs" />
+    <Compile Include="Assets\Scripts\Mobs\Algorithm\GridManger.cs" />
     <Compile Include="Assets\Scripts\ItemDrop.cs" />
     <Compile Include="Assets\Scripts\BlockHoldingDisplay.cs" />
     <Compile Include="Assets\Scripts\PlayerMove.cs" />
     <Compile Include="Assets\Scripts\Health.cs" />
+    <Compile Include="Assets\Scripts\Mobs\Algorithm\Node.cs" />
     <Compile Include="Assets\Scripts\Blocks Info\BlocksInfoScript.cs" />
     <Compile Include="Assets\Scripts\InventorySystem.cs" />
-    <Compile Include="Assets\Scripts\Mobs\Grid_Algorithm.cs" />
-    <Compile Include="Assets\Scripts\Mobs\Nav_Algorithm.cs" />
     <Compile Include="Assets\Scripts\ParticleSystemManger.cs" />
     <Compile Include="Assets\Scripts\PlaceBlock.cs" />
     <Compile Include="Assets\Scripts\OnblockPlace.cs" />
